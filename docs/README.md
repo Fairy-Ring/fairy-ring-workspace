@@ -1,38 +1,32 @@
-# Docs (contributor surface)
+# Docs (public contributor surface)
 
-This tree ships a **thin** documentation set only.
+This workspace ships a curated, token-light documentation set (Decision 011).
 
-| Included | Not included by default |
-|----------|-------------------------|
-| Decisions (fences, branding, thin surface) | Session thrash plans |
-| Authenticity stance | Full readiness XL / port dumps |
-| **Deviations** + **softpass** ledgers | Gap dumps / private cold-start notes |
-| **RuneScript manual** | Session thrash plans |
-| **Game knowledge** (anchors, combat floors, prep) | Verify-queue / re-measure choreography |
-| **Corpus inventories** + verification rubric | Full unit readiness XL |
-| Root `AGENTS.md` (from `docs/export/AGENTS.md`) | Harness screenshot archives |
-| Thin runbooks | |
-| Harness 101 + apiv2 + nav pack | Vault `quest-*-smoke.mjs` pile |
+| Included | Lives in companion repos |
+|---|---|
+| Public [`AGENTS.md`](../AGENTS.md) & [`CONTRIBUTING.md`](../CONTRIBUTING.md) | Content scripts, configs, maps & compiled tests → [`FR-content`](https://github.com/Fairy-Ring/FR-content) |
+| Authenticity stance & authorized [`deviations.md`](research/deviations.md) | Server cycle, protocol, compiler & packer → [`FR-engine`](https://github.com/Fairy-Ring/FR-engine) |
+| Architecture decisions (`004`, `009`, `010`, `011`) | Pure 1:1 Java 377 → TS browser client → [`FR-client-ts`](https://github.com/Fairy-Ring/FR-client-ts) |
+| RuneScript manual & runtime notes (`research/runescript/`) | Full private session logs & evidence archives stay in the maintainer vault |
+| Public progress board (`progress/index.html`) & Open Accuracy Gaps (`progress/gaps.html`) | |
 
-**377 countdown (public):** [`progress/index.html`](progress/index.html) — server door = content-complete (maintainers e2e every quest). Also on org Pages. Vault truth is private `docs/gap/003-content-complete-countdown.md`.
+**Public board:** [fairy-ring.github.io](https://fairy-ring.github.io/) · **Open Accuracy Gaps:** [fairy-ring.github.io/gaps.html](https://fairy-ring.github.io/gaps.html) (`gaps.json`).
 
-Need depth on a **named** unit? Open a GitHub issue — Decision **011**.
+Need deeper research context on a specific quest, skill, or minigame? Open a **Context request** issue in this repository.
 
-## Runbooks (this surface)
+## Runbooks
 
-| Runbook | Use |
-|---------|-----|
-| [`runbooks/isolation.md`](../runbooks/isolation.md) | Ports, isolation from other stacks |
-| [`runbooks/smoke-start.md`](../runbooks/smoke-start.md) | Engine start checklist |
-| [`runbooks/vendor-layout.md`](../runbooks/vendor-layout.md) | Clone layout for content/engine/client |
-| [`runbooks/harness.md`](../runbooks/harness.md) | Playwright thrash / smokes |
-| [`runbooks/client-ts.md`](../runbooks/client-ts.md) | TS web client build/deploy |
-| [`runbooks/playable.md`](../runbooks/playable.md) | Java client against this engine |
+| Runbook | Purpose |
+|---|---|
+| [`runbooks/vendor-layout.md`](runbooks/vendor-layout.md) | Cloning `FR-content`, `FR-engine`, and `FR-client-ts` |
+| [`runbooks/isolation.md`](runbooks/isolation.md) | Ports & environment isolation |
+| [`runbooks/smoke-start.md`](runbooks/smoke-start.md) | Starting a local rev-377 engine |
+| [`runbooks/playable.md`](runbooks/playable.md) | Running the Java client against the engine |
+| [`runbooks/client-ts.md`](runbooks/client-ts.md) | Building the pure browser client |
+| [`runbooks/harness.md`](runbooks/harness.md) | Headed verification harness notes |
 
-## Research hubs (this surface)
+## Research hubs
 
-| Start | |
-|-------|--|
-| [`research/runescript/README.md`](../research/runescript/README.md) | RuneScript manual (@JagexAsh for language/runtime) |
-| [`research/game-knowledge/README.md`](../research/game-knowledge/README.md) | Anchors, combat floors, harness prep |
-| [`research/corpus/README.md`](../research/corpus/README.md) | Measured inventories + verification rubric |
+- [`research/runescript/README.md`](research/runescript/README.md) — RuneScript language & runtime manual
+- [`research/game-knowledge/README.md`](research/game-knowledge/README.md) — 377 combat floors & game knowledge
+- [`research/corpus/README.md`](research/corpus/README.md) — corpus inventories & verification rubric

@@ -64,4 +64,4 @@ When you learn something about RuneScript **syntax**, **opcodes**, **triggers**,
 
 Old single-file path: [`../runescript-and-content.md`](../runescript-and-content.md) (redirect only).
 
-**Last split:** 2026-08-07.
+**Last split:** 2026-08-07. **Last lessons pass:** 2026-11-04 (Haunted Mine, Duel Arena, upstream-sync batches → [living-notes.md](living-notes.md), [runtime.md](runtime.md) §7.2–7.6, [patterns.md](patterns.md) §8.7–8.9).

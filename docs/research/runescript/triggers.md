@@ -45,6 +45,8 @@ queue(force_unequip_greegree, 0, 0); // delay ticks + arg (often 0)
 **SOFT** timers can fire while busy.  
 `queue(name, delay, arg)` arity is **`queue,int,int`** on 377 — two ints after the name.
 
+NORMAL timers and queues run **protected**; `[softtimer]` bodies do **not** (claim with `if_close; p_finduid(uid)`). Queues run **before** timers in a player's tick, so a queue armed from a timer first runs at arming tick + delay + 1. `longqueue(name, delay, arg, ^accelerate)` also runs at logout. Details: [runtime.md](runtime.md) §7.2, §7.5.
+
 ### 6.4 Login / zones / level-up
 
 ```text

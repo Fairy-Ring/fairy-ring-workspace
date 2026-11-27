@@ -42,7 +42,11 @@ fi
 echo "==> board ${SRC} → ${DEST}"
 cp -a "${SRC}/index.html" "${DEST}/index.html"
 cp -a "${SRC}/README.md" "${DEST}/README.md"
-
+for opt in gaps.html gaps.json; do
+  if [[ -f "${SRC}/${opt}" ]]; then
+    cp -a "${SRC}/${opt}" "${DEST}/${opt}"
+  fi
+done
 if [[ "${PUSH}" -eq 0 ]]; then
   echo "copied (no --push). Review:"
   git -C "${DEST}" status -sb
@@ -57,6 +61,9 @@ if git diff --quiet && git diff --cached --quiet; then
 fi
 
 git add index.html README.md
+for opt in gaps.html gaps.json; do
+  [[ -f "${DEST}/${opt}" ]] && git add "${opt}"
+done
 git commit -m "$(cat <<'EOF'
 Refresh 377 countdown board from vault export/progress.
 

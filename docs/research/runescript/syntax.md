@@ -75,6 +75,10 @@ On this compiler/runtime, **only the last header** reliably binds that body. **C
 
 Proc **signatures must match** call sites (arg count and types). Shared helpers (`~send_quest_complete`, `~chatnpc`, …) differ between 274 and 377 — **diff the target tree**.
 
+**`return` after `@`:** `@label` replaces the whole frame stack (`ScriptState.gotoFrame`), so a `return;` inside a `[label]` reached by `@` ends the **entire** script — it never comes back to the code that jumped. PvP granite maul: `@pvp_granite_maul_sa;` then `return;` on low energy queues no regular attack (`pvp_special_attack.rs2:14-16`, `pvp_granite_maul.rs2:2-7`, `CoreOps.ts:206-212,247-253`).
+
+**Command ABI is part of the tree.** Rev-377 content now declares `if_addresumebutton(component)` (one call per button; replaces `if_setresumebuttons`), `midi_jingle(midi)` (no length), `setidkcolour(slot, colour)` (replaces `setskincolour`), and `[logout]` returns nothing. Declare and migrate callers together; removing an opcode renumbers later ones, so `npm run clean` before the next pack on old output (`engine.rs2:348,358,520`, [living-notes.md](living-notes.md) 2026-11-03 ABI row).
+
 ### 4.5 Locals, constants, varps
 
 | Form | Scope |

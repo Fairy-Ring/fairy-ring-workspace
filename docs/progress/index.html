@@ -3,144 +3,375 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fairy Ring — 377 countdown</title>
-  <meta name="description" content="Fairy Ring rev 377 content countdown. Derived from Lost City open work — not official Lost City or Jagex.">
+  <title>Fairy Ring — rev 377 chronicle</title>
+  <meta name="description" content="Fairy Ring revision 377 (~2 May 2006) RuneScape preservation chronicle, quest list, and open accuracy gaps. Derived from Lost City open work — not official Lost City or Jagex.">
   <style>
     :root {
-      --bg: #10140f;
-      --panel: #1a2118;
-      --ink: #e8efe4;
-      --muted: #9aa894;
-      --line: #2c3628;
-      --ship: #6fbf73;
-      --spine: #d4b15a;
-      --red: #d07a6a;
-      --oos: #7a8476;
+      --bg: #111310;
+      --paper: #171a15;
+      --ink: #e5decb;
+      --muted: #989380;
+      --rule: #2d3228;
+      --rule-strong: #464d3e;
+      --q-done: #5cd65c;
+      --q-wip: #ecd052;
+      --q-todo: #de6b56;
+      --link: #c9d9b4;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font: 16px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, serif;
       background: var(--bg);
       color: var(--ink);
+      font: 16px/1.55 Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
     }
-    header, main, footer { max-width: 52rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
-    header { padding-top: 2rem; }
-    h1 { font-size: 1.75rem; font-weight: 600; margin: 0 0 0.35rem; letter-spacing: 0.01em; }
-    .sub { color: var(--muted); margin: 0 0 1.25rem; }
-    .bars { display: grid; gap: 0.75rem; margin: 1.25rem 0 1.75rem; }
-    .bar {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 0.9rem 1rem;
+    .sheet {
+      max-width: 58rem;
+      margin: 1.5rem auto 3rem;
+      padding: 1.75rem 2rem 2.25rem;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      outline: 1px solid var(--rule);
+      outline-offset: -6px;
     }
-    .bar h2 { font-size: 0.95rem; margin: 0 0 0.35rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .bar p { margin: 0; }
-    .status { font-weight: 600; }
-    .near { color: var(--spine); }
-    .not { color: var(--red); }
-    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.5rem; font-size: 0.95rem; }
-    th, td { text-align: left; padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .n { text-align: right; font-variant-numeric: tabular-nums; width: 4rem; }
-    .tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; }
-    .tag.ship { color: var(--ship); }
-    .tag.spine { color: var(--spine); }
-    .tag.red { color: var(--red); }
-    h2 { font-size: 1.15rem; margin: 1.75rem 0 0.4rem; }
-    p.lead { color: var(--muted); }
-    footer { color: var(--muted); font-size: 0.85rem; padding: 2rem 1.25rem 3rem; }
-    a { color: #c5d4b8; }
-    ul { padding-left: 1.2rem; }
-    li { margin: 0.25rem 0; }
+    .mono, nav, .dial, .ledger, .quest-grid, .meta-line, th, code, pre, summary {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .dial {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .dial-code { color: var(--q-wip); font-weight: 600; }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 700;
+      margin: 0.45rem 0 0.25rem;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .tagline {
+      margin: 0 0 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+      font-size: 0.84rem;
+      padding: 0.65rem 0;
+      border-top: 2px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.5rem;
+    }
+    a { color: var(--link); text-decoration: none; border-bottom: 1px dotted var(--rule-strong); }
+    a:hover { color: var(--ink); border-bottom-color: var(--q-wip); }
+    h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 2rem 0 0.55rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+    }
+    h2 .sub-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 0.5rem;
+    }
+    p { margin: 0.6rem 0; }
+    .ledger {
+      list-style: none;
+      margin: 0.8rem 0 1.2rem;
+      padding: 0.75rem 0.95rem;
+      background: #121510;
+      border: 1px solid var(--rule);
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+    .ledger li { margin: 0.2rem 0; }
+    .st-done { color: var(--q-done); font-weight: 600; }
+    .st-wip { color: var(--q-wip); font-weight: 600; }
+    .st-note { color: var(--muted); }
+    details {
+      margin: 0.9rem 0 1.25rem;
+      border: 1px solid var(--rule);
+      background: #121510;
+    }
+    summary {
+      cursor: pointer;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--ink);
+      user-select: none;
+    }
+    summary:hover { color: var(--q-wip); }
+    .quest-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0.7rem 0.95rem 0.95rem;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+      gap: 0.18rem 1rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .quest-grid li.done { color: var(--q-done); }
+    .quest-grid li.wip { color: var(--q-wip); font-weight: 600; }
+    .legend {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0.35rem 0 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    th:first-child, td:first-child { padding-left: 0; }
+    th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    code {
+      font-size: 0.84em;
+      color: #d6dfc8;
+      background: #10130e;
+      padding: 0.08rem 0.3rem;
+      border: 1px solid var(--rule);
+    }
+    pre {
+      margin: 0.75rem 0 1rem;
+      padding: 0.8rem 0.95rem;
+      background: #10130e;
+      border: 1px solid var(--rule);
+      font-size: 0.81rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      color: #d6dfc8;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule-strong);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .sheet { margin: 0; border-left: 0; border-right: 0; outline: 0; padding: 1.25rem 1rem 1.75rem; }
+      .quest-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Fairy Ring</h1>
-    <p class="sub">Rev 377 (~2 May 2006) content countdown. Measured 18 Aug 2026. Derived from Lost City open work — not official Lost City or Jagex.</p>
-  </header>
-  <main>
-    <div class="bars">
-      <section class="bar">
-        <h2>Server door — 377 content-complete</h2>
-        <p><span class="status not">Not close.</span> We walk every in-era quest end to end before a public world. Soft leftover hops are process. A red questlist row with no start is not a public test.</p>
+  <div class="sheet">
+    <header>
+      <div class="dial">
+        <span><span class="dial-code">[ A · J · R ]</span> · revision 377 · ~2 may 2006</span>
+        <span>updated <time datetime="2026-11-26">2026-11-26</time> · 276/276 content tests ok</span>
+      </div>
+      <h1>Fairy Ring</h1>
+      <p class="tagline">An open preservation chronicle for RuneScape revision 377 — built on Lost City’s work, honest about every gap.</p>
+      <nav aria-label="Primary">
+        <a href="#chronicle">chronicle</a>
+        <a href="#quests">quests (103/104)</a>
+        <a href="#gaps">open accuracy gaps</a>
+        <a href="gaps.html">gaps.html</a>
+        <a href="gaps.json">gaps.json</a>
+        <a href="#repos">repositories</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="chronicle">
+        <h2>World ledger <span class="sub-count">126 / 127 beta rows landed</span></h2>
+        <p>The beta goal is straightforward: make everything that existed on <strong>2 May 2006</strong> playable end to end, keep authentic revision-377 client caches byte-identical, and record every remaining <code>UNKNOWN</code> default or <code>CANDIDATE</code> fallback openly so players and contributors can narrow them down with real evidence.</p>
+
+        <ul class="ledger">
+          <li><span class="st-done">[done]</span> <strong>103 / 104 quests</strong> — every standalone May 2006 quest playable start to finish with rewards, quest points, and compiled regressions.</li>
+          <li><span class="st-wip">[wip ]</span> <strong>Recipe for Disaster (Slice 3)</strong> — Cook intro, banquet hub, chest, and 6 guests landed (Dwarf, Goblins, Pirate Pete, Guide, Evil Dave, Skrach); Sir Amik, King Awowogei &amp; Culinaromancer finale in flight as row 127/127.</li>
+          <li><span class="st-done">[done]</span> <strong>Barrows</strong> — mound digs, crypt spawns, all six brothers (Dharok, Karil ranged, Ahrim magic), tunnels, puzzle doors, reward chest, collapse, repeat runs.</li>
+          <li><span class="st-done">[done]</span> <strong>Minigames &amp; activities</strong> — Pest Control, Mage Training Arena, Temple Trekking, Rat Pits (4 venues), Rogues’ Den, Burthorpe Games Room (RuneSquares/Runeversi), Tai Bwo Wannai Cleanup, Blast Furnace, Fight Caves &amp; Fight Pits, Rogue Trader, Champions’ Challenge.</li>
+          <li><span class="st-done">[done]</span> <strong>Skills, magic &amp; world</strong> — full Farming (allotments, flowers, herbs, hops, bushes, trees, fruit trees, calquat, spirit trees, specialty patches, gardeners, watering/disease/cure), Ancient Magicks + Ancient staff autocast, Bones to Peaches, Tele Block, Slayer gates, Kingdom Thieving stalls, Magic Carpets (12 routes), Chaos Elemental, Dagannoth Kings.</li>
+          <li><span class="st-done">[done]</span> <strong>Random events</strong> — all overworld events &amp; Strange Box plus all 11 arena families (Arnav, Drill Demon, Evil Bob, Freaky Forester, Leo, Lost &amp; Found, Maze, Mime, Pillory, Prison Pete, Quiz Master); natural scheduling stays off with <code>NODE_RANDOM_EVENTS=false</code>.</li>
+          <li><span class="st-note">[next]</span> <strong>After 377</strong> — revision <code>468</code> (August 2007), once 377 is frozen; no complete cache for revision 410 survives. Out of era for 377: Fairy Tale II, Royal Trouble, Trouble Brewing, Construction / POH.</li>
+        </ul>
       </section>
-    </div>
 
-    <h2>Scoreboard</h2>
-    <p class="lead">104 questlist rows. Folder census 106. SHIP means a tree exists — we still e2e it.</p>
-    <table>
-      <thead><tr><th>Bucket</th><th class="n">n</th><th>Meaning</th></tr></thead>
-      <tbody>
-        <tr><td><span class="tag ship">SHIP</span></td><td class="n">68</td><td>Inherited or Wave 1 tree. Maintainer e2e still required.</td></tr>
-        <tr><td><span class="tag spine">SPINE</span></td><td class="n">36</td><td>Start shipped. Complete still open.</td></tr>
-        <tr><td><span class="tag red">RED</span></td><td class="n">0</td><td>On the questlist. No honest start yet.</td></tr>
-      </tbody>
-    </table>
-    <p class="lead">Remaining toward the door: 62 SHIP e2e + 0 first starts + 36 spine finishes + 3 XL minigames + Farming/Slayer residuals. Count <em>units</em>, not leftover hops. Walked: Cook's Assistant, Sheep Shearer, Restless Ghost, Doric's Quest, Witch's Potion, Rune Mysteries. Every questlist row is now startable or a documented refuse.</p>
+      <section id="quests">
+        <h2>Quest list <span class="sub-count">103 complete · 1 in progress</span></h2>
+        <p class="legend mono"><span class="st-done">green</span> = playable end to end on <code>rs2-r377</code> &nbsp;·&nbsp; <span class="st-wip">yellow</span> = final slice in progress</p>
+        <details open>
+          <summary>&gt; show / hide all 104 revision-377 quests</summary>
+          <ul class="quest-grid">
+            <li class="done">A Fairy Tale Pt. 1</li>
+            <li class="done">A Soul’s Bane</li>
+            <li class="done">A Tail of Two Cats</li>
+            <li class="done">Between a Rock...</li>
+            <li class="done">Big Chompy Bird Hunting</li>
+            <li class="done">Biohazard</li>
+            <li class="done">Black Knights’ Fortress</li>
+            <li class="done">Cabin Fever</li>
+            <li class="done">Clock Tower</li>
+            <li class="done">Cook’s Assistant</li>
+            <li class="done">Creature of Fenkenstrain</li>
+            <li class="done">Death Plateau</li>
+            <li class="done">Demon Slayer</li>
+            <li class="done">Desert Treasure</li>
+            <li class="done">Devious Minds</li>
+            <li class="done">Digsite Quest</li>
+            <li class="done">Doric’s Quest</li>
+            <li class="done">Dragon Slayer</li>
+            <li class="done">Druidic Ritual</li>
+            <li class="done">Dwarf Cannon</li>
+            <li class="done">Eadgar’s Ruse</li>
+            <li class="done">Elemental Workshop</li>
+            <li class="done">Enakhra’s Lament</li>
+            <li class="done">Ernest the Chicken</li>
+            <li class="done">Family Crest</li>
+            <li class="done">Fight Arena</li>
+            <li class="done">Fishing Contest</li>
+            <li class="done">Forgettable Tale...</li>
+            <li class="done">Garden of Tranquillity</li>
+            <li class="done">Gertrude’s Cat</li>
+            <li class="done">Ghosts Ahoy</li>
+            <li class="done">Goblin Diplomacy</li>
+            <li class="done">Haunted Mine</li>
+            <li class="done">Hazeel Cult</li>
+            <li class="done">Heroes Quest</li>
+            <li class="done">Holy Grail</li>
+            <li class="done">Horror from the Deep</li>
+            <li class="done">Icthlarin’s Little Helper</li>
+            <li class="done">Imp Catcher</li>
+            <li class="done">In Aid of the Myreque</li>
+            <li class="done">In Search of the Myreque</li>
+            <li class="done">Jungle Potion</li>
+            <li class="done">Legends Quest</li>
+            <li class="done">Lost City</li>
+            <li class="done">Making History</li>
+            <li class="done">Merlin’s Crystal</li>
+            <li class="done">Monk’s Friend</li>
+            <li class="done">Monkey Madness</li>
+            <li class="done">Mountain Daughter</li>
+            <li class="done">Mourning’s Ends Part 1</li>
+            <li class="done">Mourning’s Ends Part 2</li>
+            <li class="done">Murder Mystery</li>
+            <li class="done">Nature Spirit</li>
+            <li class="done">Observatory Quest</li>
+            <li class="done">One Small Favour</li>
+            <li class="done">Pirate’s Treasure</li>
+            <li class="done">Plague City</li>
+            <li class="done">Priest in Peril</li>
+            <li class="done">Prince Ali Rescue</li>
+            <li class="done">Rag and Bone Man</li>
+            <li class="done">Rat Catchers</li>
+            <li class="wip">Recipe for Disaster (S1+S2 done, S3 wip)</li>
+            <li class="done">Recruitment Drive</li>
+            <li class="done">Regicide</li>
+            <li class="done">Romeo &amp; Juliet</li>
+            <li class="done">Roving Elves</li>
+            <li class="done">Rum Deal</li>
+            <li class="done">Rune Mysteries Quest</li>
+            <li class="done">Scorpion Catcher</li>
+            <li class="done">Sea Slug Quest</li>
+            <li class="done">Shades of Mort’ton</li>
+            <li class="done">Shadow of the Storm</li>
+            <li class="done">Sheep Herder</li>
+            <li class="done">Sheep Shearer</li>
+            <li class="done">Shield of Arrav</li>
+            <li class="done">Shilo Village</li>
+            <li class="done">Spirits of the Elid</li>
+            <li class="done">Swan Song</li>
+            <li class="done">Tai Bwo Wannai Trio</li>
+            <li class="done">Tears of Guthix</li>
+            <li class="done">Temple of Ikov</li>
+            <li class="done">The Feud</li>
+            <li class="done">The Fremennik Trials</li>
+            <li class="done">The Giant Dwarf</li>
+            <li class="done">The Golem</li>
+            <li class="done">The Grand Tree</li>
+            <li class="done">The Hand in the Sand</li>
+            <li class="done">The Knight’s Sword</li>
+            <li class="done">The Lost Tribe</li>
+            <li class="done">The Restless Ghost</li>
+            <li class="done">The Tourist Trap</li>
+            <li class="done">Throne of Miscellania</li>
+            <li class="done">Tree Gnome Village</li>
+            <li class="done">Tribal Totem</li>
+            <li class="done">Troll Romance</li>
+            <li class="done">Troll Stronghold</li>
+            <li class="done">Underground Pass</li>
+            <li class="done">Vampire Slayer</li>
+            <li class="done">Wanted!</li>
+            <li class="done">Watch Tower</li>
+            <li class="done">Waterfall Quest</li>
+            <li class="done">Witch’s House</li>
+            <li class="done">Witch’s Potion</li>
+            <li class="done">Zogre Flesh Eaters</li>
+          </ul>
+        </details>
+      </section>
 
-    <h2>Spine (start exists)</h2>
-    <table>
-      <thead><tr><th>Quest</th><th>Shipped</th><th>Stops (do not invent)</th></tr></thead>
-      <tbody>
-        <tr><td>One Small Favour</td><td>stage 45 · key ring · lamps · Use-key · Guthix rest brew + mix + Drink</td><td>dest, Kharazi N/W</td></tr>
-        <tr><td>Desert Treasure</td><td>8→10 · Look-into mirrors</td><td>hill Talk-to 1925, Ancient Magicks</td></tr>
-        <tr><td>Ghosts Ahoy</td><td>stage 3 · tea / porcelain / milk · pay-25 island · Ectophial Empty + refill</td><td>Worship, award</td></tr>
-        <tr><td>Between a Rock…</td><td>stay 10, gold cannonball, Fire dest, statue-crack to ferryman cave</td><td>complete 110</td></tr>
-        <tr><td>Enakhra’s Lament</td><td>statue slim + head place, stay 1</td><td>Camulet, complete 10</td></tr>
-        <tr><td>Making History</td><td>start + two field tracks + Erin key</td><td>wrap, dest</td></tr>
-        <tr><td>Garden of Tranquillity</td><td>0→1 + list · farmer pay</td><td>plants</td></tr>
-        <tr><td>Mourning’s End Part I</td><td>0→1 · letter Read</td><td>dest, crystal</td></tr>
-        <tr><td>Cabin Fever</td><td>0→1 · Cross in/out · Let's-go battle floor</td><td>battle set later</td></tr>
-        <tr><td>Rum Deal</td><td>0→1</td><td>still / dest</td></tr>
-        <tr><td>A Fairy Tale Part I</td><td>stay 6</td><td>Tanglefoot, complete 10</td></tr>
-        <tr><td>Recipe for Disaster</td><td>1→2 · kitchen dest · Inspect Pete</td><td>guests</td></tr>
-        <tr><td>Recruitment Drive</td><td>Tiffy start</td><td>puzzles, complete (blocks Wanted!)</td></tr>
-        <tr><td>Mountain Daughter</td><td>stay 1 · Hamal · Ragnar · Push refuse · abseil dest</td><td>pool, Kendal</td></tr>
-        <tr><td>Haunted Mine</td><td>0→1 · Check panel chrome</td><td>cart dest</td></tr>
-        <tr><td>Ratcatchers</td><td>sisters refuse · Felkrash name chrome</td><td>pits, complete stage</td></tr>
-        <tr><td>Tears of Guthix</td><td>Juna loc + Talk-to</td><td>HUD closed</td></tr>
-        <tr><td>Roving Elves</td><td>0→1 Islwyn · Eluned briefing 1→2</td><td>seed, dest</td></tr>
-        <tr><td>Creature of Fenkenstrain</td><td>signpost Read · Dr interview 0→1</td><td>gardener, dest</td></tr>
-        <tr><td>The Feud</td><td>0→1 Ali Morrisane · Pollniv dump through Ali M report · celebrate talks · champion / Tough Guy drops</td><td>complete vis, dest</td></tr>
-        <tr><td>Icthlarin’s Little Helper</td><td>0→1 Wanderer</td><td>rock dest, Sophanem</td></tr>
-        <tr><td>Zogre Flesh Eaters</td><td>0→1 Grish</td><td>dungeon dest, Relicym</td></tr>
-        <tr><td>The Giant Dwarf</td><td>0→1 mines Boatman · dest/cam parked</td><td>city intro cam, dest</td></tr>
-        <tr><td>The Lost Tribe</td><td>0→1 Sigmund · Bob witness 1→2</td><td>cellar dest</td></tr>
-        <tr><td>Forgettable Tale of a Drunken Dwarf</td><td>0→1 Veldaban</td><td>cutscene dest</td></tr>
-        <tr><td>A Tail of Two Cats</td><td>0→1 Unferth · Hild enchant</td><td>Sphinx</td></tr>
-        <tr><td>Shadow of the Storm</td><td>0→10 Father Reen · Badden Talk-to</td><td>Uzer dest</td></tr>
-        <tr><td>Spirits of the Elid</td><td>0→1 through plinth place (quest 60)</td><td>fountain dest (fill is a multi), leftover complete later</td></tr>
-        <tr><td>Devious Minds</td><td>start through Tiffy wrap talk</td><td>real quest-complete later, church dest</td></tr>
-        <tr><td>The Hand in the Sand</td><td>0→1 Bert · Guard Captain beer hand</td><td>guild bell, sandpit dest</td></tr>
-        <tr><td>In Aid of the Myreque</td><td>0→1 Veliaf (after Myreque I complete)</td><td>Burgh dest</td></tr>
-        <tr><td>A Soul’s Bane</td><td>0→1 Launa · rope attach · rage-room Enter</td><td>rage combat later</td></tr>
-        <tr><td>Rag and Bone Man</td><td>0→1 Odd Old Man</td><td>vinegar later</td></tr>
-        <tr><td>Swan Song</td><td>Herman Talk-to (QP 101 gate) · Draynor / colony WOM</td><td>tunnel dest</td></tr>
-        <tr><td>Wanted!</td><td>Tiffy after Recruitment Drive complete</td><td>RD rooms still residual</td></tr>
-        <tr><td>Mourning’s End Part II</td><td>Arianwyn after Part I complete (stage 9 CANDIDATE)</td><td>light puzzle, mine dest</td></tr>
-      </tbody>
-    </table>
+      <section id="gaps">
+        <h2>Help close accuracy &amp; polish gaps <span class="sub-count">for humans &amp; coding agents</span></h2>
+        <p>Playable beta does not mean period-perfect. Every engineering fallback, unverified drop rate, missing quiz interface, or 2007-base inference is tracked across <strong>5,701 research facts</strong> (120 subjects). Humans and coding agents are both welcome — pick one specific gap instead of guessing what needs work:</p>
+        <pre>&gt; browse gaps by quest / NPC / script : <a href="gaps.html">gaps.html</a>
+&gt; machine-readable feed for agents    : <a href="gaps.json">gaps.json</a>
+&gt; submit 2006 evidence (no coding)    : <a href="https://github.com/Fairy-Ring/FR-content/issues/new?template=accuracy-evidence.yml">FR-content / accuracy-evidence</a>
+&gt; report an in-game bug / ::bug dump  : <a href="https://github.com/Fairy-Ring/FR-content/issues/new?template=content-bug.yml">FR-content / content-bug</a>
+&gt; propose native 377 cache/UI polish  : <a href="https://github.com/Fairy-Ring/FR-content/issues/new?template=cache-polish.yml">FR-content / cache-polish</a></pre>
+      </section>
 
-    <h2>Red (no honest start)</h2>
-    <p>None. Walkable first starts are shipped. Dest holes and labeled residuals remain.</p>
+      <section id="repos">
+        <h2>Repositories <span class="sub-count">each carries its own AGENTS.md &amp; templates</span></h2>
+        <table>
+          <thead><tr><th>Repo</th><th>Owns</th><th>Authority / gate</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="mono"><a href="https://github.com/Fairy-Ring/FR-content">FR-content</a></td>
+              <td>Quests, NPCs, items, RuneScript gameplay, dialogues, skills, minigames, compiled tests</td>
+              <td>2006 sources + 377 cache, byte-identical <code>config</code>/<code>versionlist</code>, <code>rs2check</code>, varp checks</td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/Fairy-Ring/FR-engine">FR-engine</a></td>
+              <td>TypeScript server cycle, rev-377 protocol, compiler/LSP, packer, collision &amp; regions</td>
+              <td>Client-Java 377 protocol (<code>ClientGameProt377.test.ts</code>), <code>npm test</code></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/Fairy-Ring/FR-client-ts">FR-client-ts</a></td>
+              <td>Pure 1:1 Client-Java 377 → TypeScript browser client (zero bot or harness hooks)</td>
+              <td>Client-Java 377 oracle (not 289), <code>bun test</code></td>
+            </tr>
+            <tr>
+              <td class="mono"><a href="https://github.com/Fairy-Ring/fairy-ring-workspace">fairy-ring-workspace</a></td>
+              <td>Process docs, authenticity stance, decisions, runbooks, scoped context requests</td>
+              <td>Thin public contributor surface (Decision 011)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
 
-    <h2>Skills and minigames</h2>
-    <p>Pre-Slayer skills ship. Slayer assign + kill is in. Farming is Falador potato only — do not invent disease rates. Construction is out of era.</p>
-    <p>Castle Wars, Duel Arena, Trawler, Treasure Trails, and similar inherited minigames are present and unproven in multiplayer. Pest Control boards the waiting lander (well, not the plank); there is still no match instance. Barrows Ahrim Dig, the other five mound Dig dests, six Climb-up dests, and Ahrim sarcophagus Search ship; the kill-count overlay opens as a dummy. Champions’ Challenge has Imp through Lesser Demon residual fights. The victory parchment and Fight Pit HUD stay closed. Fight Pits and Fight Caves first clicks are honest no-ops. Leon is later.</p>
-    <p>Residual interfaces now open: Temple Trekking route map, Soul’s Bane rage bar (Launa start is a separate Talk-to), and cat naming after Felkrash. Twenty-one named residual interfaces still have no script.</p>
-
-    <h2>Out of era (not remaining 377 work)</h2>
-    <p>A Fairy Tale Part II, Royal Trouble, Trouble Brewing, Construction / player-owned houses. Those are after ~2 May 2006.</p>
-
-    <h2>After 377</h2>
-    <p>This board is rev 377 only. Next target is revision 410 (~26 May 2006) after 377 is frozen — first post-overhaul cache, including Royal Trouble. Construction / player-owned houses are 412 (31 May 2006). Do not grow this page into a multi-rev roadmap; start a new board when 377 closes.</p>
-  </main>
-  <footer>
-    <p>Source of truth lives in the Fairy Ring vault. This page is the thin public copy. Repos: <a href="https://github.com/Fairy-Ring">github.com/Fairy-Ring</a>.</p>
-    <p>RuneScape is Jagex’s. We describe a historical revision. We do not claim that brand.</p>
-  </footer>
+    <footer>
+      <p>Derived from Lost City / LostCityRS open work under their licenses. Fairy Ring is not an official Lost City or Jagex product; RuneScape belongs to Jagex Ltd.</p>
+    </footer>
+  </div>
 </body>
 </html>

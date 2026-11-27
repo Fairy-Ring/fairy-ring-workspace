@@ -1,7 +1,10 @@
+Status: Superseded
+Date: 2026-08-13
+Superseded-On: 2026-11-03
+Superseded-By: 019-next-revision-468.md
+
 # ADR 014 — Next revision target is 410 (after 377)
 
-**Status:** Accepted  
-**Date:** 2026-08-13  
 **Operator:** set next target to **410** (~**26 May 2006**) after current **377**.
 
 ## Decision
