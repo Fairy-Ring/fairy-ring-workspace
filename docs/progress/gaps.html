@@ -46,7 +46,7 @@
     <header>
       <div class="dial">
         <span><span class="dial-code">[ D · K · R ]</span> · revision 377 · open accuracy gaps</span>
-        <span>3650 entries · 120 subjects</span>
+        <span>3665 entries · 120 subjects</span>
       </div>
       <h1>Open Accuracy Gaps</h1>
       <p class="sub">Every remaining UNKNOWN engineering default and CANDIDATE inference from Fairy Ring’s research registry — with what was already searched.</p>
@@ -74,10 +74,10 @@
   "schema": "fairy-ring.accuracy-gaps.v1",
   "revision": 377,
   "target_date": "2006-05-02",
-  "total": 3650,
+  "total": 3665,
   "by_label": {
-    "CANDIDATE": 2377,
-    "UNKNOWN": 1273
+    "CANDIDATE": 2380,
+    "UNKNOWN": 1285
   },
   "subjects": [
     {
@@ -47244,7 +47244,7 @@
     {
       "id": "recipe-for-disaster",
       "title": "Recipe for Disaster",
-      "count": 45,
+      "count": 60,
       "items": [
         {
           "id": "recipe-for-disaster.main-historical-stage-values",
@@ -48083,6 +48083,307 @@
             "src.rfd-content-all-obj#100_journal_head_dwarf through 100_journal_head_osman",
             "src.ifgaps2-object-pack#7500-7508",
             "src.rfd-s2-current-journal#4-14"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-antique-lamp-bankability-candidate",
+          "label": "CANDIDATE",
+          "kind": "fact",
+          "claim": "The later Old School lamp article says the Recipe for Disaster antique lamp can be banked.",
+          "notes": "The RFD lamp is not added to the shared bank's unbankable list. The period above50 wording and later over50 wording agree; level50 does not pass.",
+          "implemented": [
+            "scripts/quests/quest_100/configs/rfd_finale.obj",
+            "scripts/quests/quest_100/scripts/rfd_finale_lamp.rs2"
+          ],
+          "searched": [],
+          "sources": [
+            "src.rfd-s3-osrs-antique-lamp-current#The lamp can be banked",
+            "src.rfd-s3-osrs-antique-lamp-earliest"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-state-and-instance-mapping-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The retained sources do not establish the original S3 numeric stage ladder, private-copy geometry, landing tiles or runtime owner encoding.",
+          "notes": "Approved engineering mapping: guest terminal10, main stage4 portal and stage5 complete. Original minions-killed tally persists across departure and relog. Reserved original server-only slot424 stores a temporary private region UID plus one and is not transmitted. Original hundred_ilm_var_1 persists recipe/sample and adjacent Amik story progress. Mother's colour changes carry the owner's matching aggressive_npc UID to the new type-encoded UID, without acquiring another opponent. Original arena geometry is copied with a configured kitchen exit; live and compiled proofs establish playability, not historical landings.",
+          "implemented": [
+            "scripts/quests/quest_100/configs/rfd_finale.varp",
+            "scripts/quests/quest_100/configs/rfd_finale.constant",
+            "scripts/quests/quest_100/scripts/rfd_finale.rs2"
+          ],
+          "searched": [
+            "2026-11-26: Read original377 named RFD varps and varbits, quest100 location and interface definitions, original maps, retained15April2006 RuneHQ guide and prior Sir Amik and Awowogei research. -> Cache fields establish identities and bit widths, maps establish geometry and placements, and the guide establishes routes. None establishes exact stages, copy origins, landing integers or runtime owner tokens."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Sub-quests7-8 and Part3",
+            "src.rfd-content-all-varbit#chickenquest, hundred_ilm_quest, hundred_minionskilled_tally and visibility fields",
+            "src.rfd-content-all-varp#100intro,100_ogre,hundred_ilm_var_1",
+            "src.rfd-content-map-m29-83#level2 arena and exit portals"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-combat-numeric-and-disarm-defaults-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The period evidence does not establish all S3 monster server statistics, attack rolls and rates, spell maxima, special magnitudes, exact disarm timing or phase duration.",
+          "notes": "Preserve every original377 client field and supplied combat statistic. Missing values use named engineering constants. Without ice gloves, Flambeed unequips the actual weapon into a free inventory slot. Only a full inventory uses an ordinary owned ground drop. Mother damage admission runs before XP and hero credit. Spawned encounter timers do not change map-spawned NPC wandering, default modes or global idle RNG.",
+          "implemented": [
+            "scripts/quests/quest_100/configs/rfd_finale.constant",
+            "scripts/quests/quest_100/configs/rfd_finale.npc",
+            "scripts/quests/quest_100/scripts/rfd_finale.rs2"
+          ],
+          "searched": [
+            "2026-11-26: Read the retained period boss descriptions, original377 monster combat fields, and existing native combat, Fareed disarm, Kamil freeze and Dagannoth Mother mechanics. -> The cache retains the listed original HP, Attack, Strength and Defence fields and the guide describes specific counterplay, but does not give the missing server values, rates, all spell attacks, or disarm mechanism and timing."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#fights and monster levels",
+            "src.rfd-content-all-npc#chickenquest and hundred_minion original fields"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-functional-wording-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The retained guide does not establish verbatim S3 game dialogue, functional captions, quest journals or failure messages.",
+          "notes": "Approved reconstruction uses minimal functional menu captions and game guidance, not invented NPC speech or claims of period quotation. The original com8 Sir Amik, com9 Monkey Ambassador and com10 Close Window definitions remain unchanged.",
+          "implemented": [
+            "scripts/quests/quest_100/scripts/rfd_amik.rs2",
+            "scripts/quests/quest_100/scripts/rfd_awowogei.rs2",
+            "scripts/quests/quest_100/scripts/rfd_finale.rs2",
+            "scripts/quests/quest_100/scripts/rfd_finale_lamp.rs2",
+            "scripts/general/scripts/recipe_for_disaster.rs2"
+          ],
+          "searched": [
+            "2026-11-26: Read the retained15April2006 RuneHQ S3 walkthrough, original377 journal controls and prior Sir Amik and Awowogei notes. -> The guide names actions and ingredients but does not print complete NPC speech or player journals; interface captions do not establish journal paragraphs."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#route instructions, not game transcripts",
+            "src.ifgaps2-rfd-interface#guest captions and normal buttons only"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-unclaimed-lamp-recovery-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The period guide does not establish how an unclaimed finale lamp is recovered after a full inventory.",
+          "notes": "Approved anti-stranding default: after victory, the original finale-warning bit becomes a durable lamp-issued latch. If inventory is full, leave it unissued. Varrock Aris then issues exactly one lamp when room exists. Issuing sets the latch before any later interaction. Destroying, using or banking an already issued lamp never creates another entitlement.",
+          "implemented": [
+            "scripts/quests/quest_100/scripts/rfd_finale_lamp.rs2",
+            "scripts/areas/area_varrock/scripts/gypsy.rs2"
+          ],
+          "searched": [
+            "2026-11-26: Read the period reward statement, original banquet Gypsy visibility selectors and the current and earliest available Old School lamp articles. -> The period source does not describe full-inventory recovery; original banquet Gypsy forms render only at main stages3/4, not completed stage5. Later lamp Destroy text says the issued lamp cannot be reclaimed."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Part3 reward",
+            "src.rfd-content-all-npc#hundred_aris and hundred_aris2 selectors",
+            "src.rfd-s3-osrs-antique-lamp-current",
+            "src.rfd-s3-osrs-antique-lamp-earliest"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-quest-item-tradeability-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The retained period walkthrough does not establish the tradeability of S3 quest-specific ingredients and intermediate dishes.",
+          "notes": "Quest-specific items use server-only tradeable=no. Ordinary pre-existing raw materials and tools retain their existing configurations. The antique lamp's later-source untradeable and bankable properties have their separate CANDIDATE record.",
+          "implemented": [
+            "scripts/quests/quest_100/configs/rfd_amik.obj",
+            "scripts/quests/quest_100/configs/rfd_awowogei.obj"
+          ],
+          "searched": [
+            "2026-11-26: Read the retained period recipes and original377 item families and certificate links. -> The walkthrough does not give ingredient tradeability. A certificate alone does not establish that an item was an ordinary pre-quest tradeable good."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Sub-quests7-8 ingredients",
+            "src.rfd-content-all-obj#chickenquest and hundred_ilm item families"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-reward-glove-tradeability-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The retained period chest description and original client glove fields do not establish tradeability for the final three reward-glove tiers.",
+          "notes": "Glove tiers1-7 retain their cache default. Tiers8-10 carry tradeable=no under the UNKNOWN quest-reward default. Every original client field, original cost and existing combat field is preserved.",
+          "implemented": [
+            "scripts/quests/quest_100/configs/rfd_finale.obj"
+          ],
+          "searched": [
+            "2026-11-26: Read the retained period chest description and the original377 definitions of the three newly unlocked glove tiers. -> The guide describes access and equipment, but gives no glove tradeability rule. The client definitions retain appearance, costs and combat fields, not this server rule."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Culinaromancer's Chest",
+            "src.rfd-content-all-obj#hundred_gauntlets_level_8 through hundred_gauntlets_level_10"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-ape-teleport-xp-candidate",
+          "label": "CANDIDATE",
+          "kind": "fact",
+          "claim": "The earliest available Old School standard Ape Atoll teleport article gives 74 Magic XP per cast and requires the Awowogei subquest.",
+          "notes": "The period quest guide independently verifies the spell-unlock reward. Original client predicates independently verify the level, rune and banana requirements.",
+          "implemented": [
+            "scripts/quests/quest_100/scripts/rfd_awowogei.rs2"
+          ],
+          "searched": [],
+          "sources": [
+            "src.rfd-s3-osrs-ape-teleport-earliest"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-ape-teleport-landing-and-guards-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The retained period guide and original client spell component do not establish the Ape Atoll teleport's exact landing tile or server guard order.",
+          "notes": "The approved product mapping reuses standard teleport guards and mechanics and selects a walkable safe upstairs Marim temple landing from the original map. No interface field is changed.",
+          "implemented": [
+            "scripts/quests/quest_100/scripts/rfd_awowogei.rs2"
+          ],
+          "searched": [
+            "2026-11-26: Read the retained period spell reward, original 377 spell component, earliest available 2013 Old School revision and current standard-spell article. -> Period evidence grants the spell and the client gives its requirements. Early Old School gives XP but only names the island. The later article describes a safe upstairs temple landing, without establishing a 2006 coordinate or server guard order."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Sub-quest8 reward",
+            "src.rfd-s3-original-magic-interface#com_569",
+            "src.rfd-s3-osrs-ape-teleport-earliest",
+            "src.rfd-s3-osrs-ape-teleport-current"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-long-rock-cooking-default-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The retained period long-rock instruction does not establish a stuffed-snake cooking-action XP amount, burn curve or exact cooking-state timing.",
+          "notes": "The approved player-favourable fallback uses the exact temple long rock and native state transition at Cooking 70 or higher, without an invented burn roll or extra cooking-action XP. The separately sourced 10,000 Cooking and 10,000 Agility rescue rewards are unchanged. This is not a claim that original cooking never burned.",
+          "implemented": [
+            "scripts/quests/quest_100/scripts/rfd_awowogei.rs2"
+          ],
+          "searched": [
+            "2026-11-26: Read the period long-rock instruction, original 377 cooking-state locations and burnt-snake object, current Old School recipe and earliest available 2013 item revision. -> A burnt-snake object exists and the early article says cooking often fails, but gives no cooking-action XP. The current article gives 180 XP without retained early backing. The bounded check did not establish the complete early action-XP and burn data required for the alternative reconstruction."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Sub-quest8 long rock",
+            "src.rfd-content-all-loc#scenery_12633 and rock_12634 through rock_12637",
+            "src.rfd-content-all-obj#100_ilm_snake_burnt",
+            "src.rfd-s3-osrs-stuffed-snake-earliest",
+            "src.rfd-s3-osrs-stuffed-snake-current"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-atomic-stuffing-default-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The period recipe requires both prepared stuffing ingredients but does not establish an atomic item-use transition or a valid partial-stuffing object.",
+          "notes": "The engineering default accepts either prepared ingredient as the used item when both are held. Missing the complementary ingredient causes only a plain functional notice and no consumption. The incorrectly-stuffed cache object remains reserved for genuinely wrong or unprepared food, not a valid half-recipe.",
+          "implemented": [
+            "scripts/quests/quest_100/scripts/rfd_awowogei.rs2"
+          ],
+          "searched": [
+            "2026-11-26: Read the period instruction to use both prepared ingredients on the snake, original correct and incorrect stuffed-snake identities, and current and earliest available Old School raw-stuffed-snake articles. -> The period instruction does not specify a transition order. The earliest2013 article gives no assembly mechanism. The later article distinguishes genuinely unprepared ingredients, but does not authenticate a2006 item-use implementation."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Sub-quest8 preparation",
+            "src.rfd-content-all-obj#correctly and incorrectly stuffed snake definitions",
+            "src.rfd-s3-osrs-raw-stuffed-snake-earliest",
+            "src.rfd-s3-osrs-raw-stuffed-snake-current"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-evil-chicken-magic-fallback",
+          "label": "CANDIDATE",
+          "kind": "fact",
+          "claim": "The later Old School quest-specific Evil Chicken article gives Magic200, a maximum hit of21 and a four-tick Magic attack.",
+          "notes": "Every original client field and supplied melee/HP statistic remains unchanged. The quest uses the existing native chicken Magic pattern and keyed rooster animations, without changing the separate random event, default wandering or map idle timers.",
+          "implemented": [
+            "scripts/quests/quest_100/configs/rfd_amik.constant",
+            "scripts/quests/quest_100/configs/rfd_amik.npc",
+            "scripts/quests/quest_100/scripts/rfd_amik.rs2"
+          ],
+          "searched": [],
+          "sources": [
+            "src.rfd-s3-osrs-evil-chicken-quest-earliest",
+            "src.rfd-s3-osrs-evil-chicken-combined-earliest",
+            "src.rfd-content-all-npc#chickenquest_evil_chicken",
+            "src.rfd-s3-existing-chicken-magic-pattern"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-amik-landings-and-token-service-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The retained guide does not establish exact lair landings, Evil Chicken spawn coordinates, token-consumption timing or K'klik service lifetime.",
+          "notes": "The shared lair keeps its original adult dragons. Native shrine use summons the quest chicken when absent. Rub retains the physical token and summons or reuses a nearby bounded K'klik. Success consumes both inputs and removes K'klik, so a player without a token cannot bypass the Black Dragon step through another player's NPC. Lair and shrine landings avoid the solid portal/shrine footprint. Glove protection belongs to the hot flambe, not earlier cinnamon mixing.",
+          "implemented": [
+            "scripts/quests/quest_100/configs/rfd_amik.constant",
+            "scripts/quests/quest_100/scripts/rfd_amik.rs2"
+          ],
+          "searched": [
+            "2026-11-26: Read the period token/flambe sequence, original lair geometry and static NPC identities, shrine/portal footprints and existing native chicken attack pattern. -> The guide specifies the earned token and ice-glove flambe but not consumption timing, NPC service lifetime, exact landing tiles, attack reach or chicken spawn coordinate. The original map contains baby Black Dragon3376, not a static Evil Chicken3375."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Sub-quest7 lair, token and flambe",
+            "src.rfd-s3-original-lair-map",
+            "src.rfd-content-all-loc#fairy_chicken_shrine and 100_portal_chicken",
+            "src.rfd-content-all-npc#chickenquest_fairy_dragon",
+            "src.rfd-s3-existing-chicken-magic-pattern"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-ape-cave-links-and-return-defaults-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The retained sources establish the Ape Atoll route objects and areas, but not exact server links, remote-area greegree rectangles or a durable return-wrapper mechanism.",
+          "notes": "The three travel pairs stay separate. Temple access uses the real basement and native crack before the long-rock chamber. A server-only native return crack uses the engine-safe maximum duration, max_32bit_int, as an effectively permanent shared exit. Entry or login recreates it if absent. Login also clears an abandoned visual cooking state without consuming items. No map file, client field or new varp is added. Greegrees work in the nut cave and cooking chamber, not the separate Crash Island snake cave. Original greegree areas and their ordinary timer/reversion behavior remain intact.",
+          "implemented": [
+            "scripts/quests/quest_100/configs/rfd_awowogei.constant",
+            "scripts/quests/quest_100/scripts/rfd_awowogei.rs2",
+            "scripts/quests/quest_mm/scripts/mm_greegree.rs2",
+            "scripts/login_logout/scripts/login.rs2"
+          ],
+          "searched": [
+            "2026-11-26: Read native pit/rope, agility-hole/bush/exit and temple-trapdoor/basement-crack placements, bridge flags, long-rock states and the existing greegree zone predicate. -> The cooking rock lies in a separate chamber, not the nut cave. Its map has no native exit12617 return crack. The existing greegree rectangles omit both remote Ape caves. The cache and guide do not specify server destinations, return-wrapper lifetime or visual transition delays."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Sub-quest8 pit, agility cave and temple",
+            "src.rfd-s3-original-cave-map",
+            "src.rfd-s3-original-temple-map",
+            "src.rfd-content-all-loc#pit, rope_12601, hole_12581, exit_12616 and exit_12617",
+            "src.rfd-content-all-loc#scenery_12633 and rock_12634 through rock_12637"
+          ],
+          "conflicts": []
+        },
+        {
+          "id": "recipe-for-disaster.s3-original-banquet-door-landing-unknown",
+          "label": "UNKNOWN",
+          "kind": "fact",
+          "claim": "The period guide starts the finale in Lumbridge Castle Banquet Room, but does not establish a precise post-rescue door landing or its server crossing mechanism.",
+          "notes": "Engineering landing: level0,x3208,z3218. At main stage4 or5, native Open enters the original banquet room beside the unchanged original portal or returns from its northern side to the kitchen. Earlier stages retain the copied frozen feast. No original map, portal definition, client field or transmitted state changes.",
+          "implemented": [
+            "scripts/quests/quest_100/configs/rfd_finale.constant",
+            "scripts/quests/quest_100/scripts/rfd_feast_door.rs2",
+            "scripts/quests/quest_100/scripts/rfd_finale.rs2"
+          ],
+          "searched": [
+            "2026-11-27: Read the retained15April2006 RuneHQ Part3 start point, original377 m50_50 portal and kitchen-wall placements, original100.loc portal fields and the current feast-door transition. -> The period guide names Lumbridge Castle Banquet Room. The map places the original portal north of the kitchen wall, but neither source specifies the server door landing or crossing implementation."
+          ],
+          "sources": [
+            "src.ifgaps2-rfd-runehq-20060415#Part3 Start Point and portal transition",
+            "src.rfd-s3-original-banquet-door-transition"
           ],
           "conflicts": []
         },
