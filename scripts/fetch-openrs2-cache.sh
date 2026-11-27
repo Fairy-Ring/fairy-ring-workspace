@@ -11,6 +11,7 @@
 #   bash scripts/fetch-openrs2-cache.sh 418       # 418 / OpenRS2 1658
 #   bash scripts/fetch-openrs2-cache.sh 419       # 419 / OpenRS2 1656
 #   bash scripts/fetch-openrs2-cache.sh 422       # 422 / OpenRS2 1193
+#   bash scripts/fetch-openrs2-cache.sh osrs1     # OSRS launch build 1 (2013-02-22, 10 Aug 2007 base) / OpenRS2 241
 #   bash scripts/fetch-openrs2-cache.sh --disk-only
 #   DEST=/path/to/dir OPENRS2_ID=1254 bash scripts/fetch-openrs2-cache.sh 410
 set -euo pipefail
@@ -21,8 +22,9 @@ DISK_ONLY=0
 for a in "$@"; do
   case "$a" in
     --disk-only) DISK_ONLY=1 ;;
+    osrs1) BUILD=osrs1 ;;
     -h|--help)
-      sed -n '2,14p' "$0"
+      sed -n '2,16p' "$0"
       exit 0
       ;;
     ''|*[!0-9]*)
@@ -42,6 +44,7 @@ case "$BUILD" in
   418) DEFAULT_ID=1658 ;;
   419) DEFAULT_ID=1656 ;;
   422) DEFAULT_ID=1193 ;;
+  osrs1) DEFAULT_ID=241 ;;
   *)
     echo "unknown build $BUILD (known: 377, 410, 412, 413, 414, 418, 419, 422). Set OPENRS2_ID=… explicitly." >&2
     if [[ -z "${OPENRS2_ID:-}" ]]; then
@@ -96,6 +99,14 @@ EOF
 cbac2b89c893673bf2bc5ccd1fc8af73a702a67deda282cb1b773670fc30d47b  disk.zip
 37f229e13047e7a480d5a4d61ee8830d0cb1a6122b345985586c27b3daad7a80  flat-file.tar.gz
 cf82943d4afd17b31273e998ae3632cd768dcf89de188de473a622554e74a002  keys.json
+EOF
+      ;;
+    osrs1)
+      cat > SHA256SUMS.txt <<'EOF'
+# OpenRS2 241 = OSRS build 1 (2013-02-22). Measured 2026-11-09.
+f3b69f90932dd3acc345d497efb969c44ed4387da61c36669cd94c1e9e24dbca  disk.zip
+4cad1dea5bbc5ca4c32bbcb7597ecdde437f047f5a468ddeaf0d2b333b39d198  flat-file.tar.gz
+3dcf339b86f4fd52c29f94e842f118c0f705f0a3c2c75e7473801ea7836f3b42  keys.json
 EOF
       ;;
   esac

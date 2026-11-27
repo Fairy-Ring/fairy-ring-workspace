@@ -56,7 +56,7 @@ If merge-base **moves** (upstream rebased) or we **merge** more LC tips later, *
 
 | Expectation | Reality |
 |-------------|---------|
-| “Forked from LostCityRS/…” network button | **Only if** repos were created with GitHub **Fork** UI. Our private remotes were **pushed as independent** backups — network graph may **not** auto-link. |
+| “Forked from LostCityRS/…” network button | **Only if** repos were created with GitHub **Fork** UI. Our `Fairy-Ring/FR-*` repositories were pushed as independent forks — GitHub's network graph may **not** auto-link. |
 | Full commit history from LC root | **Yes** on content/engine/client-ts when the full `rs2-r377` history is pushed to the public remote |
 | Explicit `@hash` in docs | **Yes** — PROVENANCE.md / NOTICE (this pin file) |
 

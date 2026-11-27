@@ -1,15 +1,14 @@
-# Runbook — TypeScript web client (Client-TS, track → 377)
+# Runbook — TypeScript web client (Client-TS, rev 377)
 
 **Workspace:** `$RS2_R377_ROOT`  
 **Client path:** `vendor/client-ts`  
-**Upstream:** https://github.com/LostCityRS/Client-TS  
-**Base branch used:** **`289`** (has `webclient: true` in Server `revInfo`; no upstream `377` TS branch)  
-**Project work branch:** **`rs2-r377`** (local only — do **not** push to LostCityRS)
+**Repository:** https://github.com/Fairy-Ring/FR-client-ts (branch **`rs2-r377`**, derived from `LostCityRS/Client-TS@289`)  
+**Note (Decision 017):** Fairy Ring's primary 377 client track moved to Rust, while `FR-client-ts` remains a maintained browser client and reference port with Client-Java 377 as its behavioral oracle.
 
-No game content is authored here. This runbook is clone / build / deploy / config surface for the web client against **this** isolated 377 engine.
+No game content is authored here. This runbook covers clone / build / deploy / config for the web client against an isolated 377 engine.
 
 **Paired engine:** `vendor/engine`  
-**Isolation ports (this workspace):**
+**Isolation ports:**
 
 | Role | Value |
 |------|------:|
@@ -21,35 +20,26 @@ No game content is authored here. This runbook is clone / build / deploy / confi
 
 ---
 
-## 1. Clone status (as of 2026-08-03)
+## 1. Clone
 
 | Field | Value |
-|-------|--------|
-| Remote | `https://github.com/LostCityRS/Client-TS.git` |
+|-------|-------|
+| Remote | `https://github.com/Fairy-Ring/FR-client-ts.git` |
 | Local path | `vendor/client-ts` |
-| Upstream tip cloned | branch **`289`** (`--single-branch`) |
-| Work branch | **`rs2-r377`** (created from `289` tip) |
-| HEAD | `bc4751da0748704307eef9e186015b08834fccf7` |
-| Message | `fix: Better ClientStream logic` |
+| Branch | **`rs2-r377`** |
+| Upstream fork base | `LostCityRS/Client-TS@bc4751da0748704307eef9e186015b08834fccf7` (`289`) |
 | Build system | **Bun** (`bun.lock` present) |
 | Entry / module | `src/client/Client.ts` (`package.json` `"module"`) |
-| Upstream README | License/ethos only — build inferred from `package.json` + `bundle.ts` |
 
-Re-clone if missing:
+Clone if missing:
 
 ```bash
 export RS2_R377_ROOT=/path/to/fairy-ring-workspace
 cd "$RS2_R377_ROOT"
-git clone --branch 289 --single-branch \
-  https://github.com/LostCityRS/Client-TS.git vendor/client-ts
-cd vendor/client-ts
-git checkout -b rs2-r377
+git clone --branch rs2-r377 https://github.com/Fairy-Ring/FR-client-ts.git vendor/client-ts
 ```
 
-If branch `289` is missing, fall back to **`274`** (also has webclient in Server revInfo).
-
-**Never** `git push` this work branch to `LostCityRS/*`.
-
+**Never** push Fairy Ring work to `LostCityRS/*`.
 ---
 
 ## 2. Tree (high level)

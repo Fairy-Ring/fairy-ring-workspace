@@ -70,6 +70,17 @@ bash scripts/fetch-openrs2-cache.sh 422
 
 All three are complete live-en **12/12**. Product stays **377**. Next *target* stays **410**.
 
+### Early-OSRS base — OpenRS2 id **241** (OSRS build **1**)
+
+| Field | Value |
+|-------|--------|
+| **Game / build** | Old School, build **1**, 2013-02-22 (launched from the 10 August 2007 backup) |
+| **OpenRS2 cache ID** | **`241`** (16/16 archives, 781/781 XTEA keys) |
+| Local | `cache/openrs2-osrs1/` (`disk/cache/` extracted) |
+| Fetch | `bash scripts/fetch-openrs2-cache.sh osrs1` |
+
+Use it for the early-2007 rung: 2007-base configs, models and maps when 377 evidence is silent. Pair it with the local OSRS wiki dump (`.wiki/`, `scripts/wiki-dump-extract.py`), reading the latest page and subtracting its Changes rows after 10 August 2007. Never pack it into the 377 engine.
+
 ### Checksums (OpenRS2 **657** / product **377** only)
 
 ```

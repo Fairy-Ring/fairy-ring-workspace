@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Content bug, accuracy evidence, or cache polish (FR-content)
+    url: https://github.com/Fairy-Ring/FR-content/issues/new/choose
+    about: Report quest/minigame/skill bugs, submit May 2006 evidence for an UNKNOWN/CANDIDATE gap, or file cache polish.
+  - name: Engine, compiler, packer, or protocol bug (FR-engine)
+    url: https://github.com/Fairy-Ring/FR-engine/issues/new/choose
+    about: Report server runtime, rs2check, PackAll, or protocol issues.
+  - name: Browser client parity bug (FR-client-ts)
+    url: https://github.com/Fairy-Ring/FR-client-ts/issues/new/choose
+    about: Report TypeScript client differences from Client-Java 377.
+  - name: Open Accuracy Gaps ledger
+    url: https://fairy-ring.github.io/gaps.html
+    about: Browse every open UNKNOWN engineering default and CANDIDATE inference across revision 377.

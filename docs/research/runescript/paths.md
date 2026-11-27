@@ -11,12 +11,9 @@
 | Trigger enum | `vendor/engine/src/engine/script/ServerTriggerType.ts` |
 | Trigger lookup | `vendor/engine/src/engine/script/ScriptProvider.ts` |
 | Player protect / timers | `vendor/engine/src/engine/entity/Player.ts` |
-| Compiler package | `@lostcityrs/runescript` **0.9.6** (packer — not the VS Code extension) |
-| LC editor extension | [LostCityRS/RuneScriptLanguage](https://github.com/LostCityRS/RuneScriptLanguage) — pin [`lostcity-runescriptlanguage-377.md`](lostcity-runescriptlanguage-377.md) |
-| Content inventory | `docs/gap/002-content-inventory.md` |
-| Quest checklist | `docs/runbooks/quest-impl.md` |
-| Pack / reload | `docs/runbooks/harness.md`, §9 above |
-| Opcode call census (re-measure) | `docs/research/runescript/opcode-usage-census.md` · helper `docs/research/runescript/_opcode_census_measure.py` |
+| Compiler package | `@lostcityrs/runescript` **0.9.7** (packer — not the VS Code extension) |
+| Non-writing check | `npx tsx tools/rs2check.ts --content ../content` (from `vendor/engine`) |
+| Pack / reload | §9 (`pack-and-prove.md`) · `docs/runbooks/smoke-start.md` |
 
 ---
 

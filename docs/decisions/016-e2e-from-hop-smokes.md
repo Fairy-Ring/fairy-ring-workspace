@@ -16,7 +16,7 @@ This **replaces** the 2026-08-14 “one subagent writes *and* runs one headed wa
 
 | | Does | Does not |
 |--|------|----------|
-| **Implementer** (content worktree) | Write the hop smoke (`.smokes/`) after each `.rs2`. Later: one draft e2e per queue row. Heartbeat after every unit. Apply review notes on the next draft. | Start the engine. Run Playwright. Write `$RS2_R377_ROOT`. Invent dest. Claim PASS. |
+| **Implementer** (content worktree) | Write the hop smoke (`.smokes/`) after each `.rs2`. Later: one draft e2e per queue row. Heartbeat after every unit. Apply review notes on the next draft. | Start the engine. Run Playwright. Write `$LC377_ROOT`. Invent dest. Claim PASS. |
 | **Orchestrator** (real tree) | Queue in the opener. Review the draft. Copy into `tools/harness/` if sane. Headed run + shots. Fold PASS/FAIL. Write review notes. | Ask the implementer to “figure out the process.” Leave a FAIL only in chat. |
 
 ## Why hop smokes first

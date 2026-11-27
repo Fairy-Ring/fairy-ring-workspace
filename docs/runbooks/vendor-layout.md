@@ -1,7 +1,7 @@
 # Runbook — vendor layout
 
 **Workspace:** `$RS2_R377_ROOT`  
-**Layout:** Product repos are normal git clones under `vendor/`. Workspace git holds process/docs/harness only. Index: root [`vendor/README.md`](../../vendor/README.md).
+**Layout:** Product repos are normal git clones under `vendor/`. Workspace git holds public docs, decisions, progress, and scripts only. Index: root [`vendor/README.md`](../../vendor/README.md).
 
 ---
 
@@ -16,7 +16,7 @@ vendor/
 └── Server/        # optional research — LostCityRS Server shell (not required for smoke)
 ```
 
-Pins: `docs/research/PROVENANCE-UPSTREAM-PINS.md`. Typical remotes: `origin` = LostCityRS (push disabled), `private` = Fairy-Ring **public** `FR-*` (the remote name is a leftover).
+Pins: `docs/research/PROVENANCE-UPSTREAM-PINS.md`. Upstream `LostCityRS/*` clones are read-only reference only — never push Fairy Ring work to `LostCityRS/*`.
 
 ---
 
@@ -26,7 +26,7 @@ Pins: `docs/research/PROVENANCE-UPSTREAM-PINS.md`. Typical remotes: `origin` = L
 
 | Field | Value |
 |-------|--------|
-| Public remote | [Fairy-Ring/FR-engine](https://github.com/Fairy-Ring/FR-engine) (`private`) |
+| Public remote | [Fairy-Ring/FR-engine](https://github.com/Fairy-Ring/FR-engine) |
 | Upstream fetch | `https://github.com/LostCityRS/Engine-TS.git` (`origin`, push disabled) |
 | Working branch | **`rs2-r377`** |
 | Upstream base pin | `94fcfa2d2c2fc5812e6d448a5e4a04fd73879fd3` (`377-wip`) |
@@ -43,19 +43,12 @@ Pins: `docs/research/PROVENANCE-UPSTREAM-PINS.md`. Typical remotes: `origin` = L
 
 | Field | Value |
 |-------|--------|
-| Public remote | [Fairy-Ring/FR-content](https://github.com/Fairy-Ring/FR-content) (`private`) |
+| Public remote | [Fairy-Ring/FR-content](https://github.com/Fairy-Ring/FR-content) |
 | Upstream fetch | `https://github.com/LostCityRS/Content.git` (`origin`, push disabled) |
 | Working branch | **`rs2-r377`** |
 | Upstream base pin | `7d7719693100cc45ff187c12139e5b63b3ab21df` (`377-wip`) |
 
-**Role:** Editable game data: `scripts/` (RuneScript + configs), `maps/`, `models/`, `pack/`, audio/sprites/textures.
-
-**Notable on 377-wip vs 274:**
-
-- `scripts/skill_slayer/` present (configs + NPC scripts).  
-- Barrows **models** present; **no** `scripts/**/barrow*` tree yet.  
-- Minigames include castlewars, trawler, boardgames, pest, etc. — **no** barrows minigame folder.
-
+**Role:** Editable game data: `scripts/` (RuneScript + configs), `maps/`, `models/`, `pack/`, audio/sprites/textures, and the offline compiled-content regression suite (`tests/`).
 ### `vendor/Server` — Server shell
 
 | Field | Value |
@@ -112,8 +105,7 @@ Full detail: [`playable.md`](playable.md) (ports, RSA vs `vendor/engine/data/con
 | HEAD | `6834c7255f559db5f1702b8b0e5e7286a7d61244` (`feat: Initial (dirty) deob`) |
 | Role | **Left side of 289→377 deob delta** for Client-TS migration (not the behaviour oracle) |
 
-Delta map: [`docs/plans/2026-08-03-java-289-to-377-delta.md`](../plans/2026-08-03-java-289-to-377-delta.md).  
-Size CSV: [`docs/plans/289-vs-377-serverprot-sizes.csv`](../plans/289-vs-377-serverprot-sizes.csv).
+Client-Java 377 (`vendor/client-java`) remains the behavioral oracle for revision-377 client parity.
 
 ---
 
@@ -153,7 +145,7 @@ Matching rule: **same revision family** for engine + content branches. Here both
 | `origin/274` | Upstream production family | N/A (read) |
 | `origin/377-wip` | Upstream WIP for May 2006 | **Do not push AI work here** |
 | `origin/377-node` | Engine-only node experiment | Read |
-| **`rs2-r377`** | Fairy Ring product branches | Fairy-Ring **public** `FR-*` (remote still named `private`) |
+| **`rs2-r377`** | Fairy Ring product branches | `Fairy-Ring/FR-*` public repositories |
 
 Never force-push or PR accidental AI dumps to LostCityRS.
 
@@ -177,8 +169,8 @@ done
 
 ## 6. Related
 
-- [`isolation.md`](isolation.md)  
-- [`bootstrap.md`](bootstrap.md)  
-- [`playable.md`](playable.md) — Java client build/run/RSA  
-- [`../plans/2026-08-03-vendor-clones.md`](../plans/2026-08-03-vendor-clones.md)  
+- [`isolation.md`](isolation.md)
+- [`smoke-start.md`](smoke-start.md)
+- [`playable.md`](playable.md) — Java client build/run/RSA
+- [`client-ts.md`](client-ts.md) — TypeScript web client
 

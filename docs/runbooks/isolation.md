@@ -56,7 +56,7 @@ If you also run a live 274 Server, rs2b0t, or another engine tip on the same mac
 |----|--------|
 | Point **this** project only at `$RS2_R377_ROOT/vendor/*` | `npm start` / checkout into those other trees “for” this project |
 | Use isolation ports **81 / 43595 / 8899** | Bind stock **80 / 43594** if another world already owns them |
-| Kill harness via project scripts under this root | Blind `pkill playwright` / kill the other world’s game port |
+| Use project scripts for local account cleanup | Blind `pkill` across unrelated local worlds |
 
 **Never push** experiment work to `LostCityRS/*` without explicit permission.
 
@@ -71,7 +71,7 @@ lsof -nP -iTCP:43595 -sTCP:LISTEN
 lsof -nP -iTCP:8899 -sTCP:LISTEN
 ```
 
-Open browser: `http://127.0.0.1:81/` (or harness URL from engine docs).
+Open browser: `http://127.0.0.1:81/` (or connect a revision-377 Java / Rust / TypeScript client to port `43595`).
 
 ---
 

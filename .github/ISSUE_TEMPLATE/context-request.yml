@@ -1,0 +1,33 @@
+name: Context request (scoped research extract)
+description: Ask for scoped 377 research context on a named quest, skill, minigame, or mechanic
+title: "context: "
+labels: ["context-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when you want to contribute a fix or accuracy patch and need scoped notes for a specific revision-377 unit (Decision 011).
+        First check the live [Open Accuracy Gaps](https://fairy-ring.github.io/gaps.html) ledger — many `UNKNOWN` and `CANDIDATE` notes already list what was searched.
+  - type: input
+    id: unit
+    attributes:
+      label: Named unit / subject
+      placeholder: "e.g., recipe-for-disaster, barrows, random-events, farming"
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What specific question or context do you need?
+      placeholder: "Describe the script, dialogue, formula, or cache row you are working on."
+    validations:
+      required: true
+  - type: dropdown
+    id: filer
+    attributes:
+      label: Who is filing?
+      options:
+        - Human
+        - Coding agent (human-supervised)
+    validations:
+      required: true

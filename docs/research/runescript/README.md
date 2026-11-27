@@ -36,21 +36,16 @@ See also: [authenticity-stance.md](../authenticity-stance.md) (research ladder +
 | 8 | [failures.md](failures.md) | Symptom → cause table |
 | 9 | [living-notes.md](living-notes.md) | **Append lessons here** (date + one line) |
 | — | [paths.md](paths.md) | Key paths; how to extend the manual |
-| — | [residuals-inbox.md](residuals-inbox.md) | Unsorted residuals for later promotion |
-| — | [opcode-usage-census.md](opcode-usage-census.md) | **Command-like call frequency** (top-40 + top `p_delay`/`queue` files) |
 
 ## Related (not language)
 
 | Doc | Role |
 |-----|------|
-| [`lostcity-runescriptlanguage-377.md`](lostcity-runescriptlanguage-377.md) | LC **VS Code extension** pin — not `@lostcityrs/runescript` compiler, not Ash |
 | `vendor/content/scripts/engine.rs2` | Opcode catalog (`[command,…]`) |
 | `vendor/content/scripts/engine.constant` | Core `^constants` |
 | `vendor/engine/src/engine/script/ServerTriggerType.ts` | Trigger enum |
-| `docs/runbooks/quest-impl.md` | Quest port checklist |
-| `docs/research/authenticity-stance.md` | Invent vs research ladder |
-| `docs/runbooks/harness.md` | Pack / reload / cheats |
-
+| `docs/research/METHOD.md` | Research registry & confidence labels |
+| `docs/research/authenticity-stance.md` | Source ladder & era rules |
 ## Maintenance rule (mandatory)
 
 When you learn something about RuneScript **syntax**, **opcodes**, **triggers**, **varps**, **chat**, or **engine↔script contracts**, same turn:
@@ -60,8 +55,5 @@ When you learn something about RuneScript **syntax**, **opcodes**, **triggers**,
 3. Engine TypeScript changes: document here and cite `vendor/engine/src/...`.  
 4. Do **not** leave the lesson only in chat or a throwaway plan.
 
-## Compatibility stub
-
-Old single-file path: [`../runescript-and-content.md`](../runescript-and-content.md) (redirect only).
 
 **Last split:** 2026-08-07. **Last lessons pass:** 2026-11-04 (Haunted Mine, Duel Arena, upstream-sync batches → [living-notes.md](living-notes.md), [runtime.md](runtime.md) §7.2–7.6, [patterns.md](patterns.md) §8.7–8.9).

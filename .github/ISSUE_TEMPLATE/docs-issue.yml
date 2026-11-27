@@ -1,0 +1,19 @@
+name: Docs, board, or workspace script issue
+description: Report broken links, outdated runbooks, progress board bugs, or helper script issues in fairy-ring-workspace
+title: "docs: "
+labels: ["docs"]
+body:
+  - type: input
+    id: path
+    attributes:
+      label: File path or page URL
+      placeholder: "e.g., docs/runbooks/smoke-start.md or https://fairy-ring.github.io/gaps.html"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong or outdated?
+      placeholder: "Describe what you expected vs. what the doc/page/script currently does."
+    validations:
+      required: true

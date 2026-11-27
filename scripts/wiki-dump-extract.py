@@ -60,11 +60,10 @@ def extract(dump: Path, want: set[str], out_dir: Path, as_of: str | None) -> dic
                 key = want_norm[title]
             if key is None:
                 el.clear()
-                if len(found) == len(want):
-                    break
                 continue
-            best_ts = ""
-            best_text = ""
+            # A page's history can span several <page> chunks; keep the newest
+            # qualifying revision across all of them, so never stop early.
+            best_ts, best_text = found.get(key, ("", ""))
             for rev in el.findall(f"{NS}revision"):
                 ts_el = rev.find(f"{NS}timestamp")
                 tx_el = rev.find(f"{NS}text")
@@ -78,8 +77,6 @@ def extract(dump: Path, want: set[str], out_dir: Path, as_of: str | None) -> dic
             if best_text:
                 found[key] = (best_ts, best_text)
             el.clear()
-            if len(found) == len(want):
-                break
     finally:
         proc.kill()
         proc.wait()

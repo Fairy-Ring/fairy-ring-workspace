@@ -1,7 +1,9 @@
-# ADR 003 — Exact-copy Java 377 → TypeScript client
+Status: Superseded
+Date: 2026-08-03
+Superseded-On: 2026-11-03
+Superseded-By: 017-rust-client-for-377.md
 
-**Status:** Accepted (clarified)  
-**Date:** 2026-08-03
+# ADR 003 — Exact-copy Java 377 → TypeScript client
 
 ## Context
 
